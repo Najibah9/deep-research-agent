@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vault 9 — Autonomous Deep Research AI Hub</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Marked.js for Markdown parsing -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+    
+    :root {
+      --bg-dark: #07090F;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-dark);
+      color: #E2E8F0;
+      overflow-x: hidden;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    /* Ambient Curved Nebula Glows (Identical to user's reference mockup) */
+    .aurora-left {
+      position: fixed;
+      top: 10%;
+      left: -120px;
+      width: 420px;
+      height: 680px;
+      background: radial-gradient(ellipse at center, rgba(37, 99, 235, 0.32) 0%, rgba(29, 78, 216, 0.14) 45%, transparent 75%);
+      filter: blur(90px);
+      pointer-events: none;
+      z-index: 0;
+      transform: rotate(-12deg);
+    }
+
+    .aurora-right {
+      position: fixed;
+      top: 5%;
+      right: -110px;
+      width: 440px;
+      height: 640px;
+      background: radial-gradient(ellipse at center, rgba(147, 51, 234, 0.32) 0%, rgba(124, 58, 237, 0.14) 45%, transparent 75%);
+      filter: blur(95px);
+      pointer-events: none;
+      z-index: 0;
+      transform: rotate(18deg);
+    }
+
+    .aurora-bottom {
+      position: fixed;
+      bottom: -120px;
+      left: 15%;
+      width: 480px;
+      height: 380px;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.16) 0%, transparent 70%);
+      filter: blur(100px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Pixel Mascot Float Animation */
+    @keyframes cat-float {
+      0%, 100% {
+        transform: translateY(0px) scale(1);
+        filter: drop-shadow(0 14px 24px rgba(59, 130, 246, 0.4));
+      }
+      50% {
+        transform: translateY(-8px) scale(1.02);
+        filter: drop-shadow(0 22px 32px rgba(168, 85, 247, 0.5));
+      }
+    }
+    .cat-mascot {
+      animation: cat-float 3.8s ease-in-out infinite;
+      image-rendering: pixelated;
+    }
+
+    /* Black Glass Frosted Card */
+    .glass-card {
+      background: rgba(12, 16, 27, 0.82);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .glass-card:focus-within {
+      border-color: rgba(147, 51, 234, 0.55);
+      box-shadow: 0 25px 60px -12px rgba(0, 0, 0, 0.95), 0 0 0 2px rgba(124, 58, 237, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    }
+
+    /* Suggestion Pill Chips */
+    .chip-btn {
+      background: rgba(16, 21, 34, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #94A3B8;
+      backdrop-filter: blur(14px);
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .chip-btn:hover {
+      background: rgba(28, 36, 56, 0.9);
+      border-color: rgba(255, 255, 255, 0.22);
+      color: #F8FAFC;
+      transform: translateY(-1px);
+    }
+
+
+    /* Markdown Article Inside Dark Obsidian Theme */
+    .markdown-body h1 {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin-top: 1.75rem;
+      margin-bottom: 0.85rem;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding-bottom: 0.5rem;
+    }
+    .markdown-body h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #F8FAFC;
+      margin-top: 1.6rem;
+      margin-bottom: 0.6rem;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      padding-bottom: 0.3rem;
+    }
+    .markdown-body h3 {
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: #E2E8F0;
+      margin-top: 1.35rem;
+      margin-bottom: 0.5rem;
+    }
+    .markdown-body p {
+      margin-bottom: 1rem;
+      line-height: 1.78;
+      color: #CBD5E1;
+      font-size: 0.95rem;
+    }
+    .markdown-body ul, .markdown-body ol {
+      margin-left: 1.5rem;
+      margin-bottom: 1.1rem;
+    }
+    .markdown-body li {
+      margin-bottom: 0.45rem;
+      line-height: 1.7;
+      color: #CBD5E1;
+      font-size: 0.93rem;
+    }
+    .markdown-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1.25rem;
+      margin-bottom: 1.75rem;
+      font-size: 0.88rem;
+    }
+    .markdown-body th, .markdown-body td {
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 12px 16px;
+      text-align: left;
+    }
+    .markdown-body th {
+      background-color: rgba(255,255,255,0.04);
+      color: #94A3B8;
+      font-weight: 600;
+    }
+    .markdown-body td {
+      background-color: rgba(0,0,0,0.35);
+    }
+    .markdown-body blockquote {
+      border-left: 3px solid #8B5CF6;
+      padding: 10px 16px;
+      color: #94A3B8;
+      margin-bottom: 1.25rem;
+      font-style: italic;
+      background: rgba(139, 92, 246, 0.06);
+      border-radius: 0 10px 10px 0;
+    }
+    .markdown-body a {
+      color: #A78BFA;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .markdown-body a:hover {
+      color: #C4B5FD;
+    }
+    .markdown-body code {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85em;
+      color: #E9D5FF;
+    }
+  </style>
+</head>
+<body class="flex flex-col justify-between selection:bg-purple-600 selection:text-white">
+
+  <!-- Ambient Curved Aurora Ribbons (Matching reference visual) -->
+  <div class="aurora-left"></div>
+  <div class="aurora-right"></div>
+  <div class="aurora-bottom"></div>
+
+  <!-- TOP MINIMAL NAVIGATION -->
+  <header class="relative z-20 w-full px-6 sm:px-10 py-5 flex items-center justify-between">
+    <!-- Brand / Logo -->
+    <div class="flex items-center space-x-3">
+      <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-purple-600 to-blue-500 p-0.5 flex items-center justify-center shadow-lg shadow-purple-600/30">
+        <img src="cat.png" alt="Vault 9 Mascot" class="w-full h-full object-contain rounded-lg" onerror="this.src='https://img.icons8.com/fluency/96/cat.png'">
+      </div>
+      <div class="flex items-center space-x-2">
+        <span class="font-extrabold text-white tracking-widest text-sm font-mono">VAULT<span class="text-purple-400">9</span></span>
+        <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-purple-950/70 text-purple-300 border border-purple-800/40 font-mono">DEEP RESEARCH</span>
+      </div>
+    </div>
+
+    <!-- Live System Telemetry Status -->
+    <div class="flex items-center space-x-3 text-xs">
+      <div id="backend-status" class="flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-slate-900/80 border border-white/10 backdrop-blur-md">
+        <span class="w-2 h-2 rounded-full bg-yellow-400 animate-ping"></span>
+        <span class="text-slate-400 font-mono text-[11px]">Connecting...</span>
+      </div>
+      <a href="http://localhost:8000/docs" target="_blank" class="px-3.5 py-1.5 rounded-full bg-white/[0.04] hover:bg-white/[0.08] text-slate-300 border border-white/10 transition flex items-center space-x-1.5">
+        <span class="font-medium text-[11px]">OpenAPI /docs</span>
+        <i data-lucide="external-link" class="w-3 h-3 text-slate-400"></i>
+      </a>
+    </div>
+  </header>
+
+  <!-- MAIN CENTER HERO VIEW -->
+  <main class="relative z-10 max-w-4xl w-full mx-auto px-6 py-4 sm:py-6 flex flex-col items-center text-center space-y-6">
+
+    <!-- TOP PILL BADGE (Matching reference: "Build Portable AI Agents, Not Just Bots") -->
+    <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.08] backdrop-blur-md text-xs font-medium text-slate-300 shadow-sm hover:border-purple-500/30 transition">
+      <span class="text-purple-400 font-bold">✦</span>
+      <span>Autonomous Deep Research Agent</span>
+    </div>
+
+    <!-- CENTER PIXEL CAT MASCOT -->
+    <div class="relative py-1">
+      <div class="absolute -inset-4 bg-gradient-to-r from-blue-600/35 via-purple-600/40 to-indigo-500/35 rounded-full blur-2xl opacity-80"></div>
+      <div class="relative p-2 rounded-2xl bg-black/40 border border-white/10 backdrop-blur-md shadow-2xl inline-block">
+        <img 
+          src="cat.png" 
+          alt="Vault 9 Pixel Cat Mascot" 
+          class="w-24 h-24 sm:w-28 sm:h-28 cat-mascot mx-auto"
+          onerror="this.src='https://img.icons8.com/fluency/144/cat.png'"
+        >
+      </div>
+    </div>
+
+    <!-- MAIN HERO TITLE & SUBTITLE -->
+    <div class="space-y-3 max-w-2xl">
+      <hResearch1 class="text-4xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight">
+        Paste a question.  <span class="bg-gradient-to-r from-blue-400 via-indigo-300 to-purple-400 bg-clip-text text-transparent">Go get a snack.</span>
+      </h1>
+      <p class="text-slate-400 text-xs sm:text-sm leading-relaxed max-w-xl mx-auto">
+        Deconstructs your inquiry into targeted sub-questions, autonomously investigates authoritative sources, reflects on knowledge gaps, and synthesizes cited briefings.
+      </p>
+    </div>
+
+    <!-- PROMPT INPUT BOX (Exact replica of user's reference mockup) -->
+    <div class="w-full max-w-3xl text-left mt-1">
+      <form id="research-form" class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between min-h-[160px] sm:min-h-[175px]">
+        
+        <!-- Textarea input -->
+        <div class="w-full flex-1">
+          <textarea 
+            id="topic-input"
+            rows="3"
+            required
+            placeholder="You are a helpful assistant... Enter a research topic, market trend, or technical architecture question..."
+            class="w-full bg-transparent text-slate-100 placeholder-slate-500 text-sm sm:text-base focus:outline-none resize-none leading-relaxed"
+          ></textarea>
+        </div>
+
+        <!-- Bottom Toolbar Inside Prompt Box (Matches reference layout) -->
+        <div class="pt-3 border-t border-white/[0.06] flex items-center justify-between text-xs text-slate-400 select-none">
+          
+          <!-- Left: Variable / Mode Hint -->
+          <div class="flex items-center space-x-1.5 text-slate-500 font-mono text-[11px] sm:text-xs">
+            <span class="text-purple-400 font-mono font-bold">{ }</span>
+            <span>Type <code class="text-slate-400">topic</code> or select suggestions</span>
+          </div>
+
+          <!-- Right side: Glowing Purple/Blue Send Button -->
+          <div class="flex items-center">
+            <button 
+              type="submit" 
+              id="submit-btn"
+              class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-purple-600 to-indigo-500 hover:from-purple-500 hover:to-indigo-400 text-white flex items-center justify-center shadow-lg shadow-purple-600/40 active:scale-95 transition disabled:opacity-40"
+              title="Launch Deep Research"
+            >
+              <i data-lucide="send" class="w-4 h-4 transform -translate-x-0.5 translate-y-0.5"></i>
+            </button>
+          </div>
+
+        </div>
+
+      </form>
+    </div>
+
+    <!-- SUGGESTION CHIPS (Clickable Pill Buttons - Matching reference layout) -->
+    <div class="w-full max-w-3xl flex flex-col items-center space-y-2.5 pt-1">
+      <!-- Row 1 -->
+      <div class="flex flex-wrap justify-center gap-2 text-xs">
+        <button onclick="setPrompt(this.innerText)" class="chip-btn px-3.5 py-1.5 rounded-full">Model Context Protocol in modern AI agents</button>
+        <button onclick="setPrompt(this.innerText)" class="chip-btn px-3.5 py-1.5 rounded-full">Quantum Computing advances in 2026</button>
+        <button onclick="setPrompt(this.innerText)" class="chip-btn px-3.5 py-1.5 rounded-full">LangGraph multi-agent systems vs Fixed DAGs</button>
+      </div>
+
+      <!-- Row 2 -->
+      <div class="flex flex-wrap justify-center gap-2 text-xs">
+        <button onclick="setPrompt(this.innerText)" class="chip-btn px-3.5 py-1.5 rounded-full">Securing MCP gateways against prompt injection</button>
+        <button onclick="setPrompt(this.innerText)" class="chip-btn px-3.5 py-1.5 rounded-full">Autonomous Code Review Agent Architectures</button>
+        <button onclick="setPrompt(this.innerText)" class="chip-btn px-3.5 py-1.5 rounded-full">ChromaDB Vector Retrieval Benchmarks</button>
+      </div>
+    </div>
+
+
+    <!-- ============================================================ -->
+    <!-- DEEP RESEARCH AI ACTIVE EXECUTION & QUESTIONS PANEL          -->
+    <!-- (Retains full deep research AI functionality & sub-questions) -->
+    <!-- ============================================================ -->
+    <div id="progress-panel" class="hidden w-full max-w-3xl text-left glass-card rounded-2xl p-6 space-y-5 border-purple-500/30">
+      
+      <!-- Execution Header -->
+      <div class="flex items-center justify-between border-b border-white/[0.08] pb-4">
+        <div class="flex items-center space-x-3">
+          <div class="relative flex items-center justify-center">
+            <span class="w-3 h-3 rounded-full bg-purple-500 animate-ping absolute"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-purple-400 relative"></span>
+          </div>
+          <div>
+            <h3 class="text-sm font-bold text-white tracking-wide">Vault 9 Autonomous Agent Active</h3>
+            <p id="progress-task-id" class="text-xs text-slate-400 font-mono">Task ID: --</p>
+          </div>
+        </div>
+        <div id="timer-display" class="text-xs font-mono text-purple-300 bg-purple-950/60 border border-purple-800/40 px-3.5 py-1.5 rounded-lg shadow-sm">
+          00:00
+        </div>
+      </div>
+
+      <!-- 4-Stage Agent Pipeline Tracker -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <div id="step-planner" class="p-3 rounded-xl bg-black/40 border border-white/[0.06] text-xs transition">
+          <div class="flex items-center space-x-1.5">
+            <i data-lucide="list-tree" class="w-3.5 h-3.5 text-purple-400"></i>
+            <span class="font-bold text-slate-300">1. Planner</span>
+          </div>
+          <div class="text-[10px] text-slate-500 mt-1">Decompose Sub-Questions</div>
+        </div>
+        <div id="step-researcher" class="p-3 rounded-xl bg-black/40 border border-white/[0.06] text-xs transition">
+          <div class="flex items-center space-x-1.5">
+            <i data-lucide="globe" class="w-3.5 h-3.5 text-blue-400"></i>
+            <span class="font-bold text-slate-300">2. Researchers</span>
+          </div>
+          <div class="text-[10px] text-slate-500 mt-1">Parallel Crawl & ChromaDB</div>
+        </div>
+        <div id="step-reflector" class="p-3 rounded-xl bg-black/40 border border-white/[0.06] text-xs transition">
+          <div class="flex items-center space-x-1.5">
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-amber-400"></i>
+            <span class="font-bold text-slate-300">3. Reflection</span>
+          </div>
+          <div class="text-[10px] text-slate-500 mt-1">Detect Gaps & Re-query</div>
+        </div>
+        <div id="step-writer" class="p-3 rounded-xl bg-black/40 border border-white/[0.06] text-xs transition">
+          <div class="flex items-center space-x-1.5">
+            <i data-lucide="file-text" class="w-3.5 h-3.5 text-emerald-400"></i>
+            <span class="font-bold text-slate-300">4. Synthesis</span>
+          </div>
+          <div class="text-[10px] text-slate-500 mt-1">Cited Markdown Briefing</div>
+        </div>
+      </div>
+
+      <!-- THE QUESTIONS THAT APPEAR: Real-time Live Decomposed Sub-Questions Card -->
+      <div class="p-4 rounded-xl bg-black/50 border border-purple-500/20 space-y-3">
+        <div class="flex items-center justify-between">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-purple-300 flex items-center gap-1.5 font-mono">
+            <i data-lucide="help-circle" class="w-4 h-4 text-purple-400"></i>
+            Decomposed Sub-Questions Explored
+          </h4>
+          <span id="sub-q-count-badge" class="text-[10px] font-mono px-2 py-0.5 rounded bg-purple-950/70 text-purple-300 border border-purple-800/40">Formulating...</span>
+        </div>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          The Planner agent analyzes semantics and decomposes the topic into targeted investigation questions:
+        </p>
+        
+        <!-- Questions Container (Populates dynamically as soon as Planner completes!) -->
+        <div id="live-sub-questions" class="space-y-2 text-xs">
+          <div class="p-3 rounded-lg bg-white/[0.02] border border-white/[0.05] flex items-center space-x-3 text-slate-400">
+            <div class="w-4 h-4 rounded-full border-2 border-purple-400 border-t-transparent animate-spin flex-shrink-0"></div>
+            <span class="italic text-xs">Planner AI is decomposing topic into sub-questions...</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Terminal / Agent Thought Ticker -->
+      <div class="text-xs text-slate-300 font-mono bg-black/60 p-3.5 rounded-xl border border-white/[0.06] flex items-center space-x-2.5">
+        <i data-lucide="terminal" class="w-4 h-4 text-purple-400 flex-shrink-0"></i>
+        <span id="live-status-message" class="truncate">Initializing multi-agent graph state...</span>
+      </div>
+
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- FINAL RESEARCH REPORT & INTELLIGENCE BRIEFING                -->
+    <!-- ============================================================ -->
+    <div id="report-container" class="hidden w-full max-w-3xl text-left space-y-6">
+      
+      <!-- Report Header & Actions -->
+      <div class="glass-card rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center space-x-3">
+          <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 shadow-sm">
+            <i data-lucide="shield-check" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h2 class="text-sm font-bold text-white">Vault 9 Verified Research Briefing</h2>
+            <div id="meta-summary" class="text-xs text-slate-400">Completed in --s | Verified Sources: --</div>
+          </div>
+        </div>
+        
+        <div class="flex items-center space-x-2">
+          <button onclick="copyReport()" class="px-3.5 py-1.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] text-xs font-semibold text-slate-200 border border-white/[0.08] flex items-center space-x-1.5 transition">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span>Copy</span>
+          </button>
+          <button onclick="downloadReport()" class="px-4 py-1.5 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-xs font-semibold text-white flex items-center space-x-1.5 transition shadow-lg shadow-purple-600/30">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span>Download .md</span>
+          </button>
+          <button onclick="resetSearch()" class="px-3 py-1.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] text-xs font-semibold text-slate-400 hover:text-slate-200 border border-white/[0.08] transition" title="Start new research">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- PERSISTENT SUB-QUESTIONS CARD (The Questions Explored) -->
+      <div id="sub-questions-card" class="glass-card rounded-2xl p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5 font-mono">
+            <i data-lucide="list-tree" class="w-4 h-4 text-purple-400"></i>
+            Decomposed Research Questions Explored
+          </h3>
+          <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-950/60 text-emerald-300 border border-emerald-800/40">✓ All Questions Answered</span>
+        </div>
+        <p class="text-xs text-slate-400">The agent explored each of these questions through parallel web crawl and vector retrieval:</p>
+        <div id="sub-questions-list" class="space-y-2 text-xs text-slate-200"></div>
+      </div>
+
+      <!-- Synthesized Markdown Briefing -->
+      <div class="glass-card rounded-2xl p-7 sm:p-10 shadow-2xl">
+        <article id="report-content" class="markdown-body"></article>
+      </div>
+
+      <!-- Verified Grounded Sources -->
+      <div class="glass-card rounded-2xl p-6 space-y-3">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5 font-mono">
+          <i data-lucide="link" class="w-3.5 h-3.5 text-purple-400"></i>
+          Verified Web Sources & Citations
+        </h3>
+        <div id="sources-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs"></div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- JAVASCRIPT LOGIC & TELEMETRY -->
+  <script>
+    const API_BASE = "http://localhost:8000";
+    let currentReportText = "";
+    let currentTopic = "";
+    let pollInterval = null;
+    let timerInterval = null;
+    let secondsElapsed = 0;
+
+    lucide.createIcons();
+
+    // Check Backend Health
+    async function checkHealth() {
+      const statusEl = document.getElementById("backend-status");
+      try {
+        const res = await fetch(`${API_BASE}/health`);
+        if (res.ok) {
+          statusEl.innerHTML = `
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span class="text-emerald-400 font-semibold font-mono text-[11px]">VAULT 9 ONLINE</span>
+          `;
+          return true;
+        }
+      } catch (e) {
+        statusEl.innerHTML = `
+          <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+          <span class="text-rose-400 font-semibold font-mono text-[11px]">OFFLINE</span>
+        `;
+      }
+      return false;
+    }
+    checkHealth();
+    setInterval(checkHealth, 10000);
+
+    // Set topic from suggestion chips
+    function setPrompt(text) {
+      const input = document.getElementById("topic-input");
+      input.value = text;
+      input.focus();
+    }
+
+    // Reset Search
+    function resetSearch() {
+      document.getElementById("progress-panel").classList.add("hidden");
+      document.getElementById("report-container").classList.add("hidden");
+      document.getElementById("topic-input").value = "";
+      document.getElementById("topic-input").focus();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Submit Topic Form
+    document.getElementById("research-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const topic = document.getElementById("topic-input").value.trim();
+      if (!topic) return;
+
+      currentTopic = topic;
+      const submitBtn = document.getElementById("submit-btn");
+      submitBtn.disabled = true;
+
+      // Reset panels
+      document.getElementById("progress-panel").classList.remove("hidden");
+      document.getElementById("report-container").classList.add("hidden");
+
+      // Reset Questions Container with loading placeholder
+      const liveQList = document.getElementById("live-sub-questions");
+      liveQList.innerHTML = `
+        <div class="p-3 rounded-lg bg-white/[0.02] border border-white/[0.05] flex items-center space-x-3 text-slate-400">
+          <div class="w-4 h-4 rounded-full border-2 border-purple-400 border-t-transparent animate-spin flex-shrink-0"></div>
+          <span class="italic text-xs">Planner AI is decomposing topic into sub-questions...</span>
+        </div>
+      `;
+      document.getElementById("sub-q-count-badge").innerText = "Formulating...";
+
+      // Scroll smoothly to progress panel
+      document.getElementById("progress-panel").scrollIntoView({ behavior: "smooth" });
+
+      // Start Stopwatch
+      secondsElapsed = 0;
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        secondsElapsed++;
+        const mins = String(Math.floor(secondsElapsed / 60)).padStart(2, '0');
+        const secs = String(secondsElapsed % 60).padStart(2, '0');
+        document.getElementById("timer-display").innerText = `${mins}:${secs}`;
+      }, 1000);
+
+      try {
+        const res = await fetch(`${API_BASE}/research`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ topic: topic })
+        });
+
+        if (!res.ok) throw new Error("Vault 9 server could not queue request.");
+
+        const data = await res.json();
+        const taskId = data.task_id;
+        document.getElementById("progress-task-id").innerText = `Task ID: ${taskId.slice(0, 18)}...`;
+        document.getElementById("live-status-message").innerText = "Planner Agent: Decomposing topic into targeted sub-questions...";
+
+        setStepActive("step-planner");
+        pollTaskStatus(taskId);
+
+      } catch (err) {
+        alert("Error: " + err.message);
+        submitBtn.disabled = false;
+        clearInterval(timerInterval);
+        document.getElementById("progress-panel").classList.add("hidden");
+      }
+    });
+
+    // Update active stage indicator
+    function setStepActive(stepId) {
+      ["step-planner", "step-researcher", "step-reflector", "step-writer"].forEach(id => {
+        const el = document.getElementById(id);
+        if (id === stepId) {
+          el.className = "p-3 rounded-xl bg-purple-950/70 border border-purple-500/70 text-xs text-purple-200 shadow-lg shadow-purple-900/40 ring-1 ring-purple-500/40";
+        } else {
+          el.className = "p-3 rounded-xl bg-black/40 border border-white/[0.06] text-xs text-slate-400";
+        }
+      });
+      lucide.createIcons();
+    }
+
+    // Poll Task Status with Live Intermediate Question Streaming
+    function pollTaskStatus(taskId) {
+      clearInterval(pollInterval);
+      pollInterval = setInterval(async () => {
+        try {
+          const res = await fetch(`${API_BASE}/report/${taskId}`);
+          if (!res.ok) return;
+
+          const data = await res.json();
+
+          // Live Sub-Questions rendering during execution
+          if (data.sub_questions && data.sub_questions.length > 0) {
+            renderLiveSubQuestions(data.sub_questions, data.status);
+            document.getElementById("sub-q-count-badge").innerText = `${data.sub_questions.length} Questions Identified`;
+          }
+
+          // Live step indicator
+          if (data.current_step) {
+            if (data.current_step === "planner") setStepActive("step-planner");
+            else if (data.current_step === "researcher") setStepActive("step-researcher");
+            else if (data.current_step === "reflector") setStepActive("step-reflector");
+            else if (data.current_step === "writer") setStepActive("step-writer");
+          }
+
+          // Live status message ticker
+          if (data.step_message) {
+            document.getElementById("live-status-message").innerText = data.step_message;
+          }
+
+          // Check for completion
+          if (data.status === "completed") {
+            clearInterval(pollInterval);
+            clearInterval(timerInterval);
+            renderReport(data);
+          } else if (data.status === "failed") {
+            clearInterval(pollInterval);
+            clearInterval(timerInterval);
+            alert("Agent failed: " + data.error);
+            document.getElementById("submit-btn").disabled = false;
+            document.getElementById("progress-panel").classList.add("hidden");
+          }
+        } catch (e) {
+          console.warn("Polling error:", e);
+        }
+      }, 2500);
+    }
+
+    // Render Live Sub-Questions dynamically in progress panel
+    function renderLiveSubQuestions(subQuestions, status) {
+      const container = document.getElementById("live-sub-questions");
+      container.innerHTML = "";
+      subQuestions.forEach((q, idx) => {
+        const item = document.createElement("div");
+        item.className = "p-3 rounded-xl bg-black/60 border border-white/[0.08] flex items-start space-x-3 transition hover:border-purple-500/30";
+        item.innerHTML = `
+          <span class="w-5 h-5 rounded-md bg-purple-500/20 border border-purple-500/40 text-purple-300 font-bold font-mono flex items-center justify-center text-[10px] flex-shrink-0 mt-0.5">0${idx+1}</span>
+          <div class="flex-1">
+            <div class="text-slate-200 font-medium text-xs leading-relaxed">${q}</div>
+            <div class="mt-1 flex items-center space-x-2">
+              <span class="text-[10px] font-mono text-purple-400 flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-purple-400 animate-pulse"></span>
+                ${status === "completed" ? "Investigation Completed" : "Investigating Authoritative Web Sources..."}
+              </span>
+            </div>
+          </div>
+        `;
+        container.appendChild(item);
+      });
+    }
+
+    // Render Final Completed Report
+    function renderReport(data) {
+      document.getElementById("progress-panel").classList.add("hidden");
+      document.getElementById("report-container").classList.remove("hidden");
+      document.getElementById("submit-btn").disabled = false;
+
+      currentReportText = data.final_report;
+
+      document.getElementById("meta-summary").innerText = 
+        `Completed in ${data.elapsed_seconds}s | Verified Sources: ${data.sources.length} grounded | Citations verified`;
+
+      // Render the Persistent Decomposed Sub-Questions Card
+      const subQList = document.getElementById("sub-questions-list");
+      subQList.innerHTML = "";
+      (data.sub_questions || []).forEach((q, idx) => {
+        const item = document.createElement("div");
+        item.className = "p-3.5 rounded-xl bg-black/40 border border-white/[0.06] flex items-start space-x-3 hover:border-purple-500/30 transition";
+        item.innerHTML = `
+          <span class="w-6 h-6 rounded-lg bg-purple-500/20 border border-purple-500/40 text-purple-300 font-bold font-mono flex items-center justify-center text-xs flex-shrink-0 mt-0.5">0${idx+1}</span>
+          <div class="flex-1">
+            <span class="text-slate-200 font-semibold text-xs leading-relaxed">${q}</span>
+            <div class="text-[10px] text-emerald-400 font-mono mt-1 flex items-center gap-1">
+              <span>✓ Synthesized with RAG evidence</span>
+            </div>
+          </div>
+        `;
+        subQList.appendChild(item);
+      });
+
+      // Render Markdown content
+      document.getElementById("report-content").innerHTML = marked.parse(data.final_report);
+
+      // Render Sources Grid
+      const sourcesGrid = document.getElementById("sources-grid");
+      sourcesGrid.innerHTML = "";
+      (data.sources || []).forEach(s => {
+        const card = document.createElement("a");
+        card.href = s.url;
+        card.target = "_blank";
+        card.className = "p-3 rounded-xl bg-black/40 hover:bg-white/[0.06] border border-white/[0.06] hover:border-purple-500/40 transition flex items-center justify-between group";
+        card.innerHTML = `
+          <div class="truncate mr-2">
+            <div class="font-semibold text-slate-200 group-hover:text-purple-300 transition truncate text-xs">${s.title || s.url}</div>
+            <div class="text-[10px] text-slate-500 font-mono truncate">${s.url}</div>
+          </div>
+          <i data-lucide="external-link" class="w-3.5 h-3.5 text-slate-500 group-hover:text-purple-300 transition flex-shrink-0"></i>
+        `;
+        sourcesGrid.appendChild(card);
+      });
+
+      lucide.createIcons();
+
+      // Scroll smoothly to report
+      document.getElementById("report-container").scrollIntoView({ behavior: "smooth" });
+    }
+
+    // Copy Report as Markdown
+    function copyReport() {
+      navigator.clipboard.writeText(currentReportText);
+      alert("✅ Full report copied to clipboard in Markdown format!");
+    }
+
+    // Download Report as .md
+    function downloadReport() {
+      const blob = new Blob([currentReportText], { type: "text/markdown" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Vault9_${currentTopic.slice(0, 20).replace(/[^a-zA-Z0-9]/g, '_')}.md`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+  </script>
+</body>
+</html>

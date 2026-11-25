@@ -1,0 +1,202 @@
+[
+  {
+    "id": "BM-01",
+    "category": "AI Architecture & Agentic Systems",
+    "topic": "Model Context Protocol (MCP) architecture, security, and tool-calling standards in modern AI systems",
+    "expected_subtopics": ["MCP architecture and JSON-RPC transport", "Security vulnerabilities and prompt injection", "Tool discovery and server-client protocol"],
+    "target_grounding": 0.90,
+    "max_hallucination": 0.05
+  },
+  {
+    "id": "BM-02",
+    "category": "AI Architecture & Agentic Systems",
+    "topic": "LangGraph stateful multi-agent systems vs fixed DAG workflows in production",
+    "expected_subtopics": ["Cyclical graph state persistence", "Dynamic routing and human-in-the-loop", "Performance and failure recovery"],
+    "target_grounding": 0.90,
+    "max_hallucination": 0.05
+  },
+  {
+    "id": "BM-03",
+    "category": "AI Architecture & Agentic Systems",
+    "topic": "Multi-agent debate architectures vs single-model self-consistency reasoning",
+    "expected_subtopics": ["Consensus mechanisms in LLM debate", "Latency and token overhead comparison", "Hallucination reduction benchmarks"],
+    "target_grounding": 0.90,
+    "max_hallucination": 0.05
+  },
+  {
+    "id": "BM-04",
+    "category": "AI Architecture & Agentic Systems",
+    "topic": "Direct Preference Optimization (DPO) vs Reinforcement Learning from Human Feedback (RLHF)",
+    "expected_subtopics": ["Mathematical formulation differences", "Reward model stability and training cost", "Downstream alignment performance"],
+    "target_grounding": 0.90,
+    "max_hallucination": 0.05
+  },
+  {
+    "id": "BM-05",
+    "category": "AI Architecture & Agentic Systems",
+    "topic": "Context window compression techniques vs retrieval-augmented generation in 1M+ token models",
+    "expected_subtopics": ["KV-cache compression algorithms", "Needle-in-a-haystack retrieval accuracy", "Inference latency and hardware requirements"],
+    "target_grounding": 0.90,
+    "max_hallucination": 0.05
+  },
+  {
+    "id": "BM-06",
+    "category": "Cloud, Infrastructure & Distributed Systems",
+    "topic": "Vector database indexing algorithms: HNSW vs DiskANN vs ScaNN for billion-scale retrieval",
+    "expected_subtopics": ["Graph-based vs inverted-file quantization", "Memory footprint and SSD caching tradeoffs", "Recall vs query throughput benchmarks"],
+    "target_grounding": 0.90,
+    "max_hallucination": 0.05
+  },
+  {
+    "id": "BM-07",
+    "category": "Cloud, Infrastructure & Distributed Systems",
+    "topic": "Serverless GPU inference architectures for latency-sensitive generative AI applications",
+    "expected_subtopics": ["Cold start mitigation techniques", "Dynamic model sharding and vLLM integration", "Cost efficiency comparison with dedicated instances"],
+    "target_grounding": 0.90,
+    "max_hallucination": 0.05
+  },
+  {
+    "id": "BM-08",
+    "category": "Cloud, Infrastructure & Distributed Systems",
+    "topic": "eBPF-based observability and security monitoring in modern Kubernetes clusters",
+    "expected_subtopics": ["Kernel-level packet and syscall filtering", "Cilium and Tetragon architecture", "Overhead vs traditional sidecar collectors"],
+    "target_grounding": 0.90,
+    "max_hallucination": 0.05
+  },
+  {
+    "id": "BM-09",
+    "category": "Cloud, Infrastructure & Distributed Systems",
+    "topic": "Distributed consensus protocols for edge-computing IoT mesh networks",
+    "expected_subtopics": ["Raft vs PBFT in bandwidth-constrained networks", "Byzantine fault tolerance under intermittent connectivity", "Energy consumption on ARM edge devices"],
+    "target_grounding": 0.90,
+    "max_hallucination": 0.05
+  },
+  {
+    "id": "BM-10",
+    "category": "Cloud, Infrastructure & Distributed Systems",
+    "topic": "Zero-trust network access (ZTNA) architecture vs legacy enterprise VPNs",
+    "expected_subtopics": ["Micro-segmentation and continuous identity verification", "Policy enforcement points and proxy latencies", "Deployment challenges in hybrid cloud environments"],
+    "target_grounding": 0.90,
+    "max_hallucination": 0.05
+  },
+  {
+    "id": "BM-11",
+    "category": "Cybersecurity & AI Trust",
+    "topic": "Indirect prompt injection attack surfaces and defense mechanisms in autonomous LLM agents",
+    "expected_subtopics": ["Data exfiltration via untrusted HTML and tool calls", "Dual-LLM sandwich defense and input sanitization", "Benchmarking threat containment across agent frameworks"],
+    "target_grounding": 0.90,
+    "max_hallucination": 0.05
+  },
+  {
+    "id": "BM-12",
+    "category": "Cybersecurity & AI Trust",
+    "topic": "Post-quantum cryptography standards: NIST Kyber and Dilithium enterprise migration roadmaps",
+    "expected_subtopics": ["Lattice-based cryptography mathematical foundations", "Key size overhead and TLS handshake performance", "Transition deadlines and legacy infrastructure compatibility"],
+    "target_grounding": 0.90,
+    "max_hallucination": 0.05
+  },
+  {
+    "id": "BM-13",
+    "category": "Cybersecurity & AI Trust",
+    "topic": "Software supply chain security: SBOM generation and vulnerability attestation in CI/CD",
+    "expected_subtopics": ["SPDX and CycloneDX standard adoption", "Sigstore cryptographic signing and SLSA frameworks", "Automated dependency confusion and typosquatting prevention"],
+    "target_grounding": 0.90,
+    "max_hallucination": 0.05
+  },
+  {
+    "id": "BM-14",
+    "category": "Cybersecurity & AI Trust",
+    "topic": "Hardware-assisted trusted execution environments (TEEs) for confidential AI inference",
+    "expected_subtopics": ["AMD SEV-SNP and Intel TDX enclaves", "Memory encryption performance penalty", "Remote attestation protocols for multi-tenant cloud"],
+    "target_grounding": 0.90,
+    "max_hallucination": 0.05
+  },
+  {
+    "id": "BM-15",
+    "category": "Cybersecurity & AI Trust",
+    "topic": "Deepfake detection methodologies and synthetic media watermarking standards",
+    "expected_subtopics": ["C2PA provenance metadata implementation", "Frequency-domain biological signal analysis", "Robustness against adversarial compression and noise"],
+    "target_grounding": 0.90,
+    "max_hallucination": 0.05
+  },
+  {
+    "id": "BM-16",
+    "category": "Emerging Science & Quantum Computing",
+    "topic": "Quantum error correction advancements using surface codes and topological qubits",
+    "expected_subtopics": ["Logical vs physical qubit threshold scaling", "Syndrome measurement cycle times and decoders", "Commercial roadmaps from IBM, Google, and Quantinuum"],
+    "target_grounding": 0.90,
+    "max_hallucination": 0.05
+  },
+  {
+    "id": "BM-17",
+    "category": "Emerging Science & Quantum Computing",
+    "topic": "CRISPR-Cas9 base editing breakthroughs in treating hereditary genetic disorders",
+    "expected_subtopics": ["Base editors vs prime editing fidelity", "Off-target mutation profiling methods", "Clinical trial outcomes for sickle cell disease and amyloidosis"],
+    "target_grounding": 0.90,
+    "max_hallucination": 0.05
+  },
+  {
+    "id": "BM-18",
+    "category": "Emerging Science & Quantum Computing",
+    "topic": "Solid-state battery commercialization: solid electrolyte materials and energy density benchmarks",
+    "expected_subtopics": ["Sulfide vs oxide vs polymer solid electrolytes", "Dendrite suppression at high charge rates", "Manufacturing scalability and EV automotive timelines"],
+    "target_grounding": 0.90,
+    "max_hallucination": 0.05
+  },
+  {
+    "id": "BM-19",
+    "category": "Emerging Science & Quantum Computing",
+    "topic": "Nuclear fusion energy milestones: magnetic confinement tokamaks vs stellarator designs",
+    "expected_subtopics": ["Net energy gain (Q > 1) experimental results", "High-temperature superconducting (HTS) magnets", "Tritium breeding and plasma turbulence control"],
+    "target_grounding": 0.90,
+    "max_hallucination": 0.05
+  },
+  {
+    "id": "BM-20",
+    "category": "Emerging Science & Quantum Computing",
+    "topic": "Neuromorphic computing hardware architectures and energy efficiency in edge AI",
+    "expected_subtopics": ["Spiking neural networks (SNNs) event-driven processing", "Intel Loihi 2 vs SynSense vs BrainChip architectures", "Energy consumption comparison with conventional GPUs"],
+    "target_grounding": 0.90,
+    "max_hallucination": 0.05
+  },
+  {
+    "id": "BM-21",
+    "category": "FinTech, Economics & Policy",
+    "topic": "Central Bank Digital Currencies (CBDCs): wholesale vs retail architectural models and privacy tradeoffs",
+    "expected_subtopics": ["Distributed ledger vs centralized database topologies", "Zero-knowledge proof privacy preservation", "Cross-border settlement interoperability (Project mBridge)"],
+    "target_grounding": 0.90,
+    "max_hallucination": 0.05
+  },
+  {
+    "id": "BM-22",
+    "category": "FinTech, Economics & Policy",
+    "topic": "Algorithmic high-frequency trading: latency arbitrage, order flow toxicity, and market microstructure",
+    "expected_subtopics": ["Colocation and microwave communications infrastructure", "FPGA hardware accelerated risk checks", "Reg NMS compliance and dark pool execution"],
+    "target_grounding": 0.90,
+    "max_hallucination": 0.05
+  },
+  {
+    "id": "BM-23",
+    "category": "FinTech, Economics & Policy",
+    "topic": "Artificial intelligence regulatory compliance under the European Union AI Act",
+    "expected_subtopics": ["Four-tier risk classification obligations", "High-risk AI conformity assessments and auditability", "Penalties, extraterritorial scope, and GPAI model rules"],
+    "target_grounding": 0.90,
+    "max_hallucination": 0.05
+  },
+  {
+    "id": "BM-24",
+    "category": "FinTech, Economics & Policy",
+    "topic": "Decentralized identity protocols (DIDs) and W3C verifiable credentials adoption",
+    "expected_subtopics": ["Self-sovereign identity trust frameworks", "Selective disclosure and zero-knowledge credentials", "Integration with governmental eIDAS 2.0 regulations"],
+    "target_grounding": 0.90,
+    "max_hallucination": 0.05
+  },
+  {
+    "id": "BM-25",
+    "category": "FinTech, Economics & Policy",
+    "topic": "Voluntary carbon market credit verification using satellite Earth observation and digital MRV",
+    "expected_subtopics": ["Remote sensing biomass quantification accuracy", "Smart contract registry tracking to prevent double counting", "Methodology standards from Verra and Gold Standard"],
+    "target_grounding": 0.90,
+    "max_hallucination": 0.05
+  }
+]

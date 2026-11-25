@@ -1,0 +1,38 @@
+# Environment & API Keys (DO NOT COMMIT SECRETS)
+.env
+.env.local
+*.env
+
+# Python bytecode & cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Testing & coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local database / ChromaDB ephemeral files
+chroma_db/
+*.sqlite3
+*.db
+
+# Run artifacts & markdown outputs
+output_report.md
+*.log
+
+# IDE & Editor files
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db

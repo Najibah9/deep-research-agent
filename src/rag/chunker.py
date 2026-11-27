@@ -17,9 +17,10 @@ class DocumentChunker:
             keep_separator=True
         )
 
-    def chunk_document(self, doc: Dict[str, Any]) -> List[Dict[str, Any]]:
+    def chunk_document(self, doc: Dict[str, Any], max_chunks: int = 6) -> List[Dict[str, Any]]:
         """
         Splits a single document into chunks with citation metadata.
+        Caps chunks to max_chunks (default 6) to keep vector embedding fast and focused.
         Expected doc: {"url": "...", "title": "...", "content": "..."}
         """
         raw_text = doc.get("content", "").strip()
@@ -30,6 +31,10 @@ class DocumentChunker:
             return []
 
         chunks = self.splitter.split_text(raw_text)
+        # Cap chunks to avoid embedding massive 50-page PDFs/academic papers on CPU
+        if max_chunks and len(chunks) > max_chunks:
+            chunks = chunks[:max_chunks]
+
         result = []
         for idx, text in enumerate(chunks):
             result.append({

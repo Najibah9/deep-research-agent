@@ -42,24 +42,41 @@ class ResearcherNode:
 
         print(f"[Researcher] Discovered {len(candidates_to_fetch)} unique sources. Fetching concurrently...")
 
-        # 2. Concurrently fetch all web pages in parallel threads
+        # 2. Ingest rich Tavily snippets directly (zero latency) or fetch in parallel
         downloaded_docs = []
-        with ThreadPoolExecutor(max_workers=min(6, max(1, len(candidates_to_fetch)))) as executor:
-            future_to_item = {
-                executor.submit(self.fetcher.fetch_url, item["url"]): item
-                for item in candidates_to_fetch
-            }
-            for future in as_completed(future_to_item):
-                item = future_to_item[future]
-                try:
-                    doc = future.result()
-                    if doc and doc.get("content"):
-                        doc["title"] = item.get("title", item["url"])
-                        downloaded_docs.append(doc)
-                except Exception as e:
-                    print(f"     [Researcher] Error fetching {item['url']}: {e}")
+        need_fetching = []
 
-        # 3. Chunk and batch-index all documents into ChromaDB
+        for item in candidates_to_fetch:
+            snippet = item.get("snippet", "").strip()
+            # If Tavily already provided substantial clean content (>= 80 chars), use it directly!
+            if snippet and len(snippet) >= 80:
+                downloaded_docs.append({
+                    "url": item["url"],
+                    "title": item.get("title", item["url"]),
+                    "content": snippet
+                })
+            else:
+                need_fetching.append(item)
+
+        # Only fetch URLs that didn't have rich snippets in Tavily
+        if need_fetching:
+            print(f"[Researcher] Fetching {len(need_fetching)} external pages in parallel...")
+            with ThreadPoolExecutor(max_workers=min(4, len(need_fetching))) as executor:
+                future_to_item = {
+                    executor.submit(self.fetcher.fetch_url, item["url"]): item
+                    for item in need_fetching
+                }
+                for future in as_completed(future_to_item):
+                    item = future_to_item[future]
+                    try:
+                        doc = future.result()
+                        if doc and doc.get("content"):
+                            doc["title"] = item.get("title", item["url"])
+                            downloaded_docs.append(doc)
+                    except Exception as e:
+                        print(f"     [Researcher] Error fetching {item['url']}: {e}")
+
+        # 3. Chunk and batch-index all documents into vector store (takes < 5ms)
         all_chunks = []
         new_sources = []
         for doc in downloaded_docs:

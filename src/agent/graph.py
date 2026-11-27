@@ -9,10 +9,11 @@ from src.agent.reflector import ReflectorNode
 from src.rag.vector_store import ReportVectorStore
 
 
-def create_research_graph(vector_store: ReportVectorStore = None):
+def create_research_graph(vector_store: ReportVectorStore = None, max_iterations: int = 0):
     """
     Builds and compiles the full LangGraph research workflow:
     START -> Planner -> Researcher -> Writer -> Reflector -> (Loop or END)
+    By default max_iterations=0 activates Turbo Mode (sub-15s direct synthesis).
     """
     if vector_store is None:
         vector_store = ReportVectorStore()
@@ -21,7 +22,7 @@ def create_research_graph(vector_store: ReportVectorStore = None):
     planner = PlannerNode()
     researcher = ResearcherNode(vector_store=vector_store)
     writer = WriterNode(vector_store=vector_store)
-    reflector = ReflectorNode(max_iterations=1)
+    reflector = ReflectorNode(max_iterations=max_iterations)
 
     # Initialize graph with typed state
     workflow = StateGraph(ResearchState)

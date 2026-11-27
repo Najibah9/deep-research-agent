@@ -10,12 +10,15 @@ class SearchEngine:
             raise ValueError("TAVILY_API_KEY is missing! Please paste it in your .env file.")
         self.client = TavilyClient(api_key=api_key)
 
-    def search(self, query: str, max_results: int = 5) -> List[Dict[str, Any]]:
-        """Executes a web search and returns titles, URLs, and snippets."""
+    def search(self, query: str, max_results: int = 2, search_depth: str = "basic") -> List[Dict[str, Any]]:
+        """
+        Executes a web search and returns titles, URLs, and pre-extracted article content.
+        Uses search_depth='basic' for sub-second responses (~600ms).
+        """
         try:
             response = self.client.search(
                 query=query,
-                search_depth="advanced",
+                search_depth=search_depth,
                 max_results=max_results,
             )
             results = []

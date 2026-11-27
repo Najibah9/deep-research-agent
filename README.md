@@ -130,6 +130,13 @@ npx @modelcontextprotocol/inspector python -m src.mcp_server.server
 
 ---
 
+### Deliverable 5: MCP Client Connector (Cross-Agent Interoperability)
+Vault 9 consumes external tools from peer agents:
+* **Browser Automation Fallback:** When encountering dynamic or JavaScript-heavy web pages (e.g. React/Vue SPAs) where static scraping yields insufficient text, `PageFetcher` automatically delegates extraction to the Browser Automation Agent's `extract_page_data` tool via MCP.
+* **Fault-Tolerant Resilience:** If the peer agent is offline or encounters an error, the MCP client fails silently and preserves pipeline stability.
+
+---
+
 ## 🧪 Running the Test Suite
 
 Run unit and integration tests across all modules:
@@ -138,6 +145,23 @@ Run unit and integration tests across all modules:
 python test_m1.py
 
 # Test Module 2 (Chunking & ChromaDB RAG)
+python test_m2.py
+
+# Test Module 4 (FastAPI REST API)
+python test_m4_api.py
+
+# Test Module 5 Server (FastMCP Registered Tools)
+python test_m5_mcp.py
+
+# Test Module 5 Client (Cross-Agent MCP Tool Fallback)
+python test_m5_client.py
+
+# Test Module 3 Agent (End-to-End LangGraph Multi-Agent Loop)
+python test_agent.py
+
+# Run Automated Benchmark Evaluation Suite (Deliverable 4)
+python evals/run_evals.py --quick --use-cache
+```
 python test_m2.py
 
 # Test Module 3 (LangGraph Multi-Agent Engine)
